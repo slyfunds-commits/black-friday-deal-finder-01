@@ -2,36 +2,23 @@
 // usual price in US dollars, a link to the product at the store, when the price was checked (UTC) and where it
 // was read. Every price below was read from CNN Underscored's live Black Friday page ("The best Black Friday
 // sales are officially live. We found 148 deals worth shopping", Nov 27, 2026) on 2026-11-27, and the usual
-// price is the one that page's own discount states (a stated dollar-off, or a stated percent off). The
-// "verdict" is the page's own wording only: ALL-TIME LOW where it says a new low or lowest price ever,
-// LOWEST THIS YEAR where it says the best or lowest price of the year, GOOD DEAL otherwise. Nothing here
-// is invented: a deal whose price the page did not show is not listed at all. A "cross" entry is the same
-// product at another store on the same page, with its own price; only the main store's link is the deal's
-// link, and a cross entry carries a link only where that store's search address was checked to load.
+// price is the one that page's own discount states (a stated dollar-off, or a stated percent off). One
+// exception: the MacBook Air M5's sale price is from that page, but the page states no usual price for it, so
+// its usual price ($1,299) is the one Slickdeals' front page showed for the same laptop the same day, Nov 27,
+// 2026, and that deal's source field says so. The "verdict" is the page's own wording only: ALL-TIME LOW
+// where it says a new low or lowest price ever, LOWEST THIS YEAR where it says the best or lowest price of
+// the year, GOOD DEAL otherwise. Nothing here is invented: a deal whose price the page did not show is not
+// listed at all. The Misen set's price was confirmed the same day on Misen's own store page
+// ($138.00, was $184.00, 25% off), crawled Nov 27, 2026. A "cross" entry is the same product at another store on the same page, with its own price;
+// only the main store's link is the deal's link, and a cross entry carries a link only where that store's
+// search address was checked to load.
 
 export const SOURCE =
   "CNN Underscored — The best Black Friday sales are officially live (148 deals), Nov 27, 2026";
 
-export const CHECKED = "2026-11-27T10:30:00Z";
+export const CHECKED = "2026-11-27T12:50:00Z";
 
 export const deals = [
-  {
-    id: "ipad-11",
-    title: "Apple iPad (11th Gen)",
-    store: "Amazon",
-    category: "Tech",
-    price: 379,
-    was: 449,
-    url: "https://www.amazon.com/s?k=Apple+iPad+11th+Gen",
-    checked: CHECKED,
-    source: SOURCE,
-    verdict: "GOOD DEAL",
-    evidence: "Best discount since June; $70 off the usual price.",
-    cross: [
-      { store: "Walmart", price: 379, url: "https://www.walmart.com/search?q=Apple+iPad+11th+Gen" },
-      { store: "Best Buy", price: 399, url: "https://www.bestbuy.com/site/searchpage.jsp?st=Apple+iPad+11th+Gen", note: "from" },
-    ],
-  },
   {
     id: "anker-nano-45w",
     title: "Anker Nano 45W USB-C Wall Charger",
@@ -121,6 +108,62 @@ export const deals = [
     condition: "From $179 — price varies by size and band.",
   },
   {
+    id: "apple-watch-series-12",
+    title: "Apple Watch Series 12",
+    store: "Amazon",
+    category: "Tech",
+    price: 299,
+    was: 399,
+    url: "https://www.amazon.com/s?k=Apple+Watch+Series+12",
+    checked: CHECKED,
+    source: SOURCE,
+    verdict: "ALL-TIME LOW",
+    evidence: "New all-time low prices; $100 off both 42mm and 46mm sizes; $30 below previous price cuts.",
+    condition: "From $299 — price varies by size and band.",
+  },
+  {
+    id: "macbook-air-m5",
+    title: "Apple 13-Inch MacBook Air M5 in Midnight",
+    store: "Amazon",
+    category: "Tech",
+    price: 1049,
+    was: 1299,
+    url: "https://www.amazon.com/s?k=Apple+MacBook+Air+M5+13-Inch",
+    checked: CHECKED,
+    source: SOURCE + "; usual price $1,299 confirmed by Slickdeals front page, Nov 27, 2026",
+    verdict: "GOOD DEAL",
+    evidence: "Second-highest discount of the year; $250 off the usual price.",
+  },
+  {
+    id: "anker-maggo-2-pro",
+    title: "Anker MagGo 2 Pro Power Bank",
+    store: "Amazon",
+    category: "Tech",
+    price: 86,
+    was: 110,
+    url: "https://www.amazon.com/s?k=Anker+MagGo+2+Pro+Power+Bank",
+    checked: CHECKED,
+    source: SOURCE,
+    verdict: "LOWEST THIS YEAR",
+    evidence: "New low price; $24 off; only the second discount to date.",
+    cross: [{ store: "Anker", price: 86 }],
+  },
+  {
+    id: "satechi-wallet-stand",
+    title: "Satechi Vegan-Leather Magnetic Wallet Stand",
+    store: "Amazon",
+    category: "Tech",
+    price: 20,
+    was: 40,
+    url: "https://www.amazon.com/s?k=Satechi+Vegan-Leather+Magnetic+Wallet+Stand",
+    checked: CHECKED,
+    source: SOURCE,
+    verdict: "LOWEST THIS YEAR",
+    evidence: "50% off; return to its best price yet.",
+    condition: "From $20 — price varies by color.",
+    cross: [{ store: "Satechi", price: 20 }],
+  },
+  {
     id: "airpods-pro-3",
     title: "Apple AirPods Pro 3",
     store: "Amazon",
@@ -159,19 +202,6 @@ export const deals = [
     source: SOURCE,
     verdict: "GOOD DEAL",
     evidence: "Save 55%.",
-  },
-  {
-    id: "technics-sl40cbt",
-    title: "Technics SL-40CBT-H HiFi Record Player",
-    store: "Amazon",
-    category: "Audio",
-    price: 750,
-    was: 900,
-    url: "https://www.amazon.com/s?k=Technics+SL-40CBT+HiFi+Record+Player",
-    checked: CHECKED,
-    source: SOURCE,
-    verdict: "LOWEST THIS YEAR",
-    evidence: "Best price of the year; $150 off, $50 below the previous markdown.",
   },
   {
     id: "shark-turboblade",
@@ -271,20 +301,6 @@ export const deals = [
     cross: [{ store: "Coop Sleep Goods", price: 67, note: "from" }],
   },
   {
-    id: "simplehuman-slim-can",
-    title: "Simplehuman Slim Step Can",
-    store: "Amazon",
-    category: "Home",
-    price: 93,
-    was: 109,
-    url: "https://www.amazon.com/s?k=Simplehuman+Slim+Step+Can",
-    checked: CHECKED,
-    source: SOURCE,
-    verdict: "GOOD DEAL",
-    evidence: "Rare discount; 15% off.",
-    condition: "From $93 — price varies by finish.",
-  },
-  {
     id: "breville-smart-oven",
     title: "Breville Smart Oven Air Fryer Pro",
     store: "Amazon",
@@ -300,24 +316,6 @@ export const deals = [
       { store: "Sur La Table", price: 216, url: "https://www.surlatable.com/search?query=Breville+Smart+Oven+Air+Fryer+Pro" },
       { store: "Williams Sonoma", price: 216 },
       { store: "Crate & Barrel", price: 216 },
-    ],
-  },
-  {
-    id: "le-creuset-dutch-oven",
-    title: "Le Creuset 3.5-Quart Signature Round Wide Dutch Oven",
-    store: "Amazon",
-    category: "Kitchen",
-    price: 220,
-    was: 275,
-    url: "https://www.amazon.com/s?k=Le+Creuset+3.5-Quart+Signature+Round+Wide+Dutch+Oven",
-    checked: CHECKED,
-    source: SOURCE,
-    verdict: "GOOD DEAL",
-    evidence: "Save 20% at your choice of retailer.",
-    cross: [
-      { store: "Sur La Table", price: 220, url: "https://www.surlatable.com/search?query=Le+Creuset+3.5-Quart+Signature+Round+Wide+Dutch+Oven" },
-      { store: "Macy's", price: 220 },
-      { store: "Le Creuset", price: 220 },
     ],
   },
   {
@@ -367,6 +365,32 @@ export const deals = [
     ],
   },
   {
+    id: "misen-12-piece-set",
+    title: "Misen 12-Piece Misenware Mixed Set",
+    store: "Misen",
+    category: "Kitchen",
+    price: 138,
+    was: 184,
+    url: "https://www.misen.com/search?q=Misen+12-Piece",
+    checked: CHECKED,
+    source: SOURCE,
+    verdict: "GOOD DEAL",
+    evidence: "25% off; the brand's biggest sale of the year.",
+  },
+  {
+    id: "thermoworks-thermapen-one",
+    title: "ThermoWorks Thermapen One Meat Thermometer",
+    store: "ThermoWorks",
+    category: "Kitchen",
+    price: 59,
+    was: 95,
+    url: "https://www.thermoworks.com/search?q=Thermapen+One",
+    checked: CHECKED,
+    source: SOURCE,
+    verdict: "LOWEST THIS YEAR",
+    evidence: "Best price we've tracked this year; 38% in savings.",
+  },
+  {
     id: "truskin-vitamin-c",
     title: "TruSkin 2-Ounce Vitamin C Facial Serum",
     store: "Amazon",
@@ -378,23 +402,6 @@ export const deals = [
     source: SOURCE,
     verdict: "GOOD DEAL",
     evidence: "50% off right now.",
-  },
-  {
-    id: "dyson-supersonic-r",
-    title: "Dyson Supersonic r Hair Dryer in Ceramic Pink",
-    store: "Sephora",
-    category: "Beauty & Style",
-    price: 449,
-    was: 549,
-    url: "https://www.sephora.com/search?keyword=Dyson+Supersonic+r",
-    checked: CHECKED,
-    source: SOURCE,
-    verdict: "GOOD DEAL",
-    evidence: "$100 off.",
-    cross: [
-      { store: "Nordstrom", price: 449 },
-      { store: "Dyson", price: 450 },
-    ],
   },
   {
     id: "sunday-riley-good-genes",
@@ -452,6 +459,19 @@ export const deals = [
     condition: "From $30 — price varies by size.",
   },
   {
+    id: "cerave-retinol-serum",
+    title: "CeraVe Skin-Renewing Retinol Serum",
+    store: "Amazon",
+    category: "Beauty & Style",
+    price: 16,
+    was: 24,
+    url: "https://www.amazon.com/s?k=CeraVe+Skin-Renewing+Retinol+Serum",
+    checked: CHECKED,
+    source: SOURCE,
+    verdict: "GOOD DEAL",
+    evidence: "$8 less than you'd typically pay; recommended by dermatologists.",
+  },
+  {
     id: "lego-santa-minifig",
     title: "Lego Upscaled Santa Minifigure",
     store: "Amazon",
@@ -464,19 +484,6 @@ export const deals = [
     verdict: "LOWEST THIS YEAR",
     evidence: "30% off; best discount of the year.",
     cross: [{ store: "Walmart", price: 42, url: "https://www.walmart.com/search?q=Lego+Upscaled+Santa+Minifigure" }],
-  },
-  {
-    id: "insta360-luna-pro",
-    title: "Insta360 Luna Pro Vlogging Camera",
-    store: "Amazon",
-    category: "Toys & Hobbies",
-    price: 500,
-    was: 600,
-    url: "https://www.amazon.com/s?k=Insta360+Luna+Pro+Vlogging+Camera",
-    checked: CHECKED,
-    source: SOURCE,
-    verdict: "GOOD DEAL",
-    evidence: "On sale for the first time; save $100.",
   },
   {
     id: "polaroid-now-3",

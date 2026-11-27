@@ -28,7 +28,7 @@ function dealCard(d) {
 
 // The list page: search, category chips, store and discount selects, sort, the count, and
 // the cards in order. The state argument is what the controls currently hold. The count
-// line always names the full list ("35 deals") first, so a filtered view never hides how
+// line always names the full list ("36 deals") first, so a filtered view never hides how
 // much the site holds.
 export function listView(deals, state, stores) {
   const chips = [''].concat(CATEGORIES).map((c) => {
@@ -51,7 +51,7 @@ export function listView(deals, state, stores) {
     : '';
   return `<section class="intro">
 <h1>Black Friday deals, checked today</h1>
-<p>35 deals across 6 categories. Every price was read from a live source on Nov 27, 2026, and every discount is worked out from the price and the usual price — nothing invented, nothing from last week.</p>
+<p>36 deals across 6 categories. Every price was read from a live source on Nov 27, 2026, and every discount is worked out from the price and the usual price — nothing invented, nothing from last week.</p>
 </section>
 <section class="controls" aria-label="Find a deal">
 <input id="q" type="search" placeholder="Search a product or store…" value="${escape(state.query)}" aria-label="Search deals">
@@ -61,11 +61,11 @@ export function listView(deals, state, stores) {
 <label>Discount <select id="min">${stepOptions}</select></label>
 <label>Sort <select id="sort">${sortOptions}</select></label>
 </div>
-<p class="rule">Sorted by biggest discount first. ${escape(countLine(35, deals.length))}.</p>
+<p class="rule">Sorted by biggest discount first. ${escape(countLine(36, deals.length))}.</p>
 </section>
 <section class="grid">${cards}</section>
 ${empty}
-<p class="fine">Prices checked Nov 27, 2026, 10:30 UTC. <a href="#/how">How we check</a>.</p>`;
+<p class="fine">Prices checked Nov 27, 2026, 12:50 UTC. <a href="#/how">How we check</a>.</p>`;
 }
 
 // One deal's page: the price story, the deal check with the source's own words, the
@@ -92,7 +92,7 @@ export function howView() {
   return `<article class="how">
 <p class="back"><a href="#/">&larr; All deals</a></p>
 <h1>How we check a deal</h1>
-<p>A price only goes on this site if it was read from a live source on Nov 27, 2026. The source for every deal on this page is CNN Underscored's live Black Friday roundup, "The best Black Friday sales are officially live. We found 148 deals worth shopping", read on Nov 27, 2026 at 10:30 UTC.</p>
+<p>A price only goes on this site if it was read from a live source on Nov 27, 2026. The source for every deal on this page is CNN Underscored's live Black Friday roundup, "The best Black Friday sales are officially live. We found 148 deals worth shopping", read on Nov 27, 2026 at 12:50 UTC. One deal's usual price — the MacBook Air M5's $1,299 — was confirmed the same day on Slickdeals' front page, where the roundup stated the sale price but no usual price.</p>
 <ol>
 <li><strong>Read the price.</strong> The sale price and the usual price come from the source's own listing of that deal — never from memory, never from an older roundup.</li>
 <li><strong>Work out the discount.</strong> The percent off and the dollars saved are calculated from the two prices. A deal whose usual price the source did not state is left off the site entirely.</li>

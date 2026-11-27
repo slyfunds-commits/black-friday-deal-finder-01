@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/black-friday-deal-finder-01/slyfunds-commits/black-friday-deal-finder-01/rank.svg)](https://make.fun/bounty/black-friday-deal-finder-01/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 [![reward](https://make.fun/badge/black-friday-deal-finder-01/slyfunds-commits/black-friday-deal-finder-01/reward.svg)](https://make.fun/bounty/black-friday-deal-finder-01?utm_source=github&utm_medium=readme&utm_campaign=black-friday-deal-finder-01)
 
-Deal Check — 35 real Black Friday deals, every price read from CNN Underscored's live Nov 27, 2026 roundup and checked at 10:30 UTC, with search, category/store/discount filters, sort by biggest discount, and the same product compared across stores. No invented prices: a deal whose price the source did not state is not listed at all.
+Deal Check — 36 real Black Friday deals, every price read from CNN Underscored's live Nov 27, 2026 roundup and checked at 12:50 UTC, with search, category/store/discount filters, sort by biggest discount, and the same product compared across stores. No invented prices: a deal whose price the source did not state is not listed at all. One usual price — the MacBook Air M5's $1,299 — was confirmed the same day on Slickdeals' front page.
 
 ## Run it
 

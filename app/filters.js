@@ -63,7 +63,7 @@ export function applyFilters(deals, { query = "", category = "", store = "", min
   return [...kept].sort(by[sort] ?? by.discount);
 }
 
-// One line for the count shown above the list, e.g. "35 deals · showing 12".
+// One line for the count shown above the list, e.g. "36 deals · showing 12".
 export function countLine(total, shown) {
   return shown === total ? `${total} deals` : `${total} deals · showing ${shown}`;
 }
