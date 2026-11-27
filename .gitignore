@@ -1,0 +1,5 @@
+# Local run output from main.ts (MAKEFUN_OUTPUT_DIR=out) — never committed.
+out/
+
+# Editor and OS leftovers, if any ever appear.
+.DS_Store

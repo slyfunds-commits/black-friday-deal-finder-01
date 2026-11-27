@@ -1,0 +1,106 @@
+/* Deal Check — a warm paper finder, not a store. Deep green header, cream page, the
+   discount in a burnt-orange badge, and the deal check in green so it reads at a glance. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #f6f1e6;
+  color: #21302a;
+  font: 16px/1.5 Georgia, "Times New Roman", serif;
+}
+a { color: #14532d; }
+.wrap { max-width: 1020px; margin: 0 auto; padding: 0 18px; }
+
+/* Header */
+.top { background: #173f2c; color: #f6f1e6; }
+.top .wrap { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; padding-top: 14px; padding-bottom: 14px; }
+.brand { color: #f6f1e6; font: 700 26px/1.1 Georgia, serif; text-decoration: none; letter-spacing: .2px; }
+.tag { color: #cfe3d4; font: italic 14px Georgia, serif; }
+.top nav { margin-left: auto; }
+.top nav a { color: #f6f1e6; margin-left: 18px; font-family: system-ui, sans-serif; font-size: 15px; }
+
+/* Intro + controls */
+.intro h1 { font-size: 34px; line-height: 1.15; margin: 28px 0 8px; }
+.intro p { margin: 0 0 18px; max-width: 62ch; font-size: 17px; }
+.controls { background: #fffdf6; border: 1px solid #d8cfae; border-radius: 10px; padding: 14px 16px 12px; margin-bottom: 18px; }
+.controls input[type="search"] {
+  width: 100%; padding: 10px 12px; font: 16px system-ui, sans-serif;
+  border: 1px solid #9aa89d; border-radius: 8px; background: #fff;
+}
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 10px; }
+.chip {
+  font: 600 14px system-ui, sans-serif; padding: 6px 12px; border-radius: 999px;
+  border: 1px solid #7d8a7f; background: #fff; color: #21302a; cursor: pointer;
+}
+.chip.on { background: #173f2c; border-color: #173f2c; color: #f6f1e6; }
+.selects { display: flex; flex-wrap: wrap; gap: 14px; font: 600 14px system-ui, sans-serif; }
+.selects select { font: 15px system-ui, sans-serif; padding: 6px 8px; border: 1px solid #9aa89d; border-radius: 6px; background: #fff; }
+.rule { margin: 12px 0 0; font: 14px system-ui, sans-serif; color: #5b6a60; }
+
+/* Deal cards */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; }
+.card { background: #fffdf6; border: 1px solid #d8cfae; border-radius: 10px; overflow: hidden; }
+.card-link { display: block; padding: 14px 16px 16px; text-decoration: none; color: inherit; }
+.card-link:hover h3 { text-decoration: underline; }
+.card h3 { font-size: 19px; line-height: 1.25; margin: 8px 0 4px; }
+.meta { margin: 0; font: 14px system-ui, sans-serif; color: #5b6a60; }
+.pct {
+  display: inline-block; background: #c2410c; color: #fff; font: 700 14px system-ui, sans-serif;
+  padding: 3px 9px; border-radius: 999px;
+}
+.price { font: 700 24px Georgia, serif; margin: 10px 0 0; }
+.price .was { font: 400 15px Georgia, serif; color: #7a6a55; text-decoration: line-through; margin-left: 6px; }
+.save { margin: 2px 0 10px; font: 600 15px system-ui, sans-serif; color: #14532d; }
+.verdict {
+  display: inline-block; margin: 0; padding: 4px 10px; border-radius: 6px;
+  font: 700 12px/1.4 system-ui, sans-serif; letter-spacing: .6px;
+}
+.verdict.low { background: #14532d; color: #f6f1e6; }
+.verdict.year { background: #d9eadf; color: #14532d; border: 1px solid #14532d; }
+.verdict.good { background: #f3e2c7; color: #7c3f0c; border: 1px solid #c9a86a; }
+.empty { font-size: 17px; padding: 20px 0; }
+
+/* Deal page */
+.deal { max-width: 680px; }
+.back { font: 15px system-ui, sans-serif; margin: 24px 0 0; }
+.deal h1 { font-size: 32px; line-height: 1.2; margin: 10px 0 6px; }
+.price.big { font-size: 34px; }
+.save.big { font-size: 17px; }
+.verdict.big { font-size: 14px; padding: 6px 12px; }
+.evidence { font-size: 18px; margin: 16px 0 6px; }
+.condition { font: 15px system-ui, sans-serif; color: #5b6a60; }
+.buy {
+  display: inline-block; margin: 12px 0 22px; padding: 11px 20px; border-radius: 8px;
+  background: #c2410c; color: #fff; font: 700 16px system-ui, sans-serif; text-decoration: none;
+}
+.deal h2, .how h2 { font-size: 22px; margin: 26px 0 10px; }
+.compare { width: 100%; border-collapse: collapse; font: 15px system-ui, sans-serif; background: #fffdf6; }
+.compare th, .compare td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #d8cfae; }
+.compare th { background: #efe8d3; }
+.best { display: inline-block; background: #14532d; color: #f6f1e6; font: 700 11px system-ui, sans-serif; padding: 2px 7px; border-radius: 999px; margin-left: 6px; }
+.from { color: #5b6a60; font-size: 13px; }
+
+/* How we check */
+.how { max-width: 680px; }
+.how h1 { font-size: 32px; margin: 10px 0 12px; }
+.how ol { padding-left: 22px; }
+.how li { margin-bottom: 10px; font-size: 17px; }
+
+/* Footer + fine print */
+.fine { font: 13px system-ui, sans-serif; color: #5b6a60; margin: 18px 0 0; }
+footer { border-top: 1px solid #d8cfae; margin-top: 34px; padding-top: 16px; padding-bottom: 26px; }
+footer p { font: 13px system-ui, sans-serif; color: #5b6a60; margin: 0; }
+
+/* Phone */
+@media (max-width: 560px) {
+  .intro h1, .deal h1, .how h1 { font-size: 26px; }
+  .brand { font-size: 22px; }
+  .price { font-size: 21px; }
+  .price.big { font-size: 28px; }
+}
+
+/* Keyboard users get a visible focus ring on every control and link. */
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #c2410c; outline-offset: 2px;
+}
